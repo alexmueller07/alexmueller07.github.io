@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>About the data | WISDOM Map Explorer (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../atlas.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site">
+  <p class="proto">Prototype for review. This is not an official University of Wisconsin–Madison website.</p>
+  <div class="wide hrow">
+    <a class="brand" href="../"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2166ac"/><stop offset=".5" stop-color="#f7f7f7"/><stop offset="1" stop-color="#b2182b"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="10" fill="#14233a"/><rect x="15" y="7" width="10" height="26" rx="5" fill="url(#bm)"/></svg><span><span class="b1">WISDOM Map Explorer</span><span class="b2">How Americans see diversity and discrimination, by county and state</span></span></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="../">Map</a></li>
+      <li><a href="../about/" aria-current="page">About the data</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+ <div class="doc stack" style="gap:28px">
+  <section>
+    <h1>About the data</h1>
+    <p style="font-size:1.1rem">This map shows the 25 estimates published in the <a href="https://ids.wisc.edu/wisconsin-diversity-maps/">Wisconsin Diversity Opinion Maps</a> by the Institute for Diversity Science at the University of Wisconsin–Madison. This page is a prototype built for the project team to review. It is not a product of the institute or the university.</p>
+  </section>
+
+  <section class="card warnbox">
+    <h2>Read this before quoting a number</h2>
+    <ol>
+      <li><b>The numbers are estimates, not counts.</b> One national survey of 4,775 adults, run by Ipsos in July 2026, was turned into estimates for 3,144 counties and every state. That is about 1.5 people surveyed per county.</li>
+      <li><b>A county's number mostly reflects who lives there.</b> A statistical model fills the gap using each county's age, sex, race, education, income and 2024 vote. Five county measures (2024 vote, education, race, density and income) account for about 94% of the differences between counties for a typical question.</li>
+      <li><b>There are no margins of error.</b> Small differences between two counties should not be read as real differences in opinion.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>How the map colors work</h2>
+    <p><b>The standard map</b> uses one fixed scale for every question: 0% is dark blue, 50% is white and 100% is dark red. The same color always means the same number, so one map can be compared with another.</p>
+    <p><b>Customize your own map</b> lets you change the colors, stretch them over a narrower range to bring out small differences, move the middle color to the U.S. value, or switch to a few separate color steps. A label under the map always says whether you are looking at the standard colors or your own.</p>
+  </section>
+
+  <section id="accessibility">
+    <h2>Accessibility</h2>
+    <p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA. It has been checked with an automated testing tool, by keyboard, at phone width and at 200% zoom. It has not yet been tested by people who use screen readers every day, and that review is needed before launch.</p>
+    <ul>
+      <li>Everything on the map is also available without the map: use “Find a place”, “Zoom to a state”, the highest and lowest lists, and “See this map as a table”.</li>
+      <li>Colors are never the only way a number is shown. The selected place always has its number written out, and areas with no data are striped.</li>
+      <li>“Customize your own map” includes a purple-to-orange option that is easier to read with color blindness, and a single-color option that prints well.</li>
+      <li>The mouse wheel zooms the map. With the map focused: <kbd>arrow keys</kbd> move it, <kbd>+</kbd> and <kbd>−</kbd> zoom, and <kbd>0</kbd> resets. The zoom buttons do the same.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>For the web team</h2>
+    <p>A version of the map without this site's header and footer is at <a href="../embed/">embed/</a>. It is made to be placed inside a page on the institute's own website, where the university's header, footer and logo come from the official web theme.</p>
+  </section>
+ </div>
+</div>
+</main>
+<footer class="site">
+  <div class="wide fgrid">
+    <div><h2>About this prototype</h2><p>A working draft that shows how the Wisconsin Diversity Opinion Maps could be explored. It is not published or endorsed by the university.</p></div>
+    <div><h2>Data</h2><ul><li><a href="https://ids.wisc.edu/wisconsin-diversity-maps/">Wisconsin Diversity Opinion Maps</a>, Institute for Diversity Science</li><li><a href="../about/">How the estimates were made</a></li></ul></div>
+    <div><h2>Accessibility</h2><p>This site aims to meet WCAG 2.1 Level AA. <a href="../about/#accessibility">See what has been checked</a>. To report a barrier, contact the project team through the <a href="https://ids.wisc.edu/">Institute for Diversity Science</a>.</p></div>
+  </div>
+</footer>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<div id="copybox" role="dialog" aria-modal="true" aria-labelledby="copy-h"><div class="card"><h2 id="copy-h">Copy this data</h2><p>Your browser blocked automatic copying. Select the text below and copy it.</p><label for="copytext" class="sr-only">Data to copy</label><textarea id="copytext" readonly></textarea><div><button type="button" class="btn primary" id="copyclose">Close</button></div></div></div>
+</body>
+</html>

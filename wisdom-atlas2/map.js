@@ -70,7 +70,7 @@
   // ------------------------------------------------------------ the map
   let MAP;
   function initMap() {
-    const svg = d3.select('#map'), W = 975, H = 610;
+    const svg = d3.select('#usmap'), W = 975, H = 610;
     svg.append('defs').html('<pattern id="nodata" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#e6e6e3"/><line x1="0" y1="0" x2="0" y2="7" stroke="#8c8c8c" stroke-width="2.4"/></pattern>');
     const fc = topojson.feature(TOPO, TOPO.objects.counties);
     const path = d3.geoPath(d3.geoIdentity().reflectY(true).fitExtent([[10, 10], [W - 10, H - 10]], fc));
@@ -81,12 +81,13 @@
     const sP = gS.selectAll('path').data(sFeat).join('path').attr('class', 's').attr('d', path);
     root.append('path').attr('class', 'mesh').attr('d', path(topojson.mesh(TOPO, TOPO.objects.counties, (a, b) => a !== b && a.id.slice(0, 2) !== b.id.slice(0, 2))));
     const selh = root.append('path').attr('class', 'selh'), selo = root.append('path').attr('class', 'selo');
-    const zoom = d3.zoom().scaleExtent([1, 16])
-      .filter(e => e.type === 'wheel' ? (e.ctrlKey || e.metaKey) : e.type === 'touchstart' ? e.touches.length > 1 : !e.button)
+    // mouse wheel zooms; on touch screens one finger scrolls the page and two fingers zoom
+    const zoom = d3.zoom().scaleExtent([1, 16]).translateExtent([[0, 0], [W, H]])
+      .filter(e => e.type === 'touchstart' ? e.touches.length > 1 : !e.button)
       .on('zoom', e => root.attr('transform', e.transform));
     svg.call(zoom).on('dblclick.zoom', null);
     const feat = new Map(fc.features.map(f => [f.id, f])), sfeat = new Map(sFeat.map(f => [f.id, f]));
-    const idle = 'Point at the map to read a place. Click a place to select it.';
+    const idle = 'Scroll to zoom, drag to move, click a place to select it.';
     root.on('pointermove', e => {
       const d = d3.select(e.target).datum(), g = D[A.geo], i = d && d.id ? g.idx.get(d.id) : null;
       $('#readout').textContent = i == null ? idle : `${A.placeName(i, true)}: ${fmt(g.v[S.mapVar][i], VAR.get(S.mapVar))}`;
@@ -124,10 +125,10 @@
     MAP.selh.attr('d', d); MAP.selo.attr('d', d);
     const src = CAT.sources[m.src] || { name: 'Your file', vintage: '' }, us = A.usValue(k);
     $('#map-h').textContent = m.q || m.label;
-    $('#map-sub').textContent = `${m.desc || ''} ${m.nat != null ? `Across the United States: ${fmt(us, m)}.` : `U.S. average: ${fmt(us, m)}.`} Source: ${src.name}${src.vintage ? ', ' + src.vintage : ''}.`;
-    $('#map-desc').textContent = `A map of ${A.geo === 'county' ? 'U.S. counties' : 'U.S. states'} shaded by this measure. The same numbers are in the table under “See this map as a table”. With the map focused, the arrow keys move it, plus and minus zoom, and zero resets.`;
+    $('#map-sub').textContent = `${m.desc || ''} Across the United States: ${fmt(us, m)}. Source: Wisconsin Diversity Opinion Maps, July 2026 survey.`;
+    $('#map-desc').textContent = `A map of ${A.geo === 'county' ? 'U.S. counties' : 'U.S. states'} shaded by this measure. The same numbers are in the table under “See this map as a table”. The mouse wheel zooms. With the map focused, the arrow keys move it, plus and minus zoom, and zero resets.`;
     renderLegend(sc); renderPlace(sc); syncCustom(sc);
-    if ($('#allq').open) renderAllQ(); if ($('#other').open) renderOther(); if ($('#ranks').open) renderRanks(); if ($('#tablev').open) renderTable();
+    if ($('#allq').open) renderAllQ(); renderRanks(); if ($('#tablev').open) renderTable();
   }
   function renderPlace(sc) {
     const g = D[A.geo], i = g.idx.get(S.sel), box = $('#place'), k = S.mapVar, m = sc.m;
@@ -148,7 +149,7 @@
     if (i == null) { $('#allq-body').innerHTML = '<p>Select a place first.</p>'; return; }
     const sti = county ? D.state.byAbbr.get(g.st[i]) : null; let h = '';
     for (const gr of CAT.groups.filter(x => x.kind === 'wisdom')) {
-      h += `<tr><th colspan="${county ? 5 : 4}" scope="colgroup" style="background:#ececea">${esc(gr.label)}</th></tr>`;
+      h += `<tr><th colspan="${county ? 5 : 4}" scope="colgroup" class="grp">${esc(gr.label)}</th></tr>`;
       for (const w of CAT.vars.filter(x => x.group === gr.id))
         h += `<tr${w.key === S.mapVar ? ' class="cur"' : ''}><th scope="row" style="font-weight:400">${esc(w.q)}</th><td class="num"><b>${fmt(g.v[w.key][i], w)}</b></td>${county ? `<td class="num">${fmt(D.state.v[w.key][sti], w)}</td>` : ''}<td class="num">${fmt(w.nat, w)}</td><td>${showBtn(w)}</td></tr>`;
     }
@@ -156,22 +157,12 @@
       <thead><tr><th scope="col">Question</th><th scope="col" class="num">${esc(g.name[i])}</th>${county ? `<th scope="col" class="num">${esc(D.state.name[sti])}</th>` : ''}<th scope="col" class="num">U.S.</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead><tbody>${h}</tbody></table></div>
       <div><button type="button" class="btn" id="copy-profile">Copy these numbers</button></div>`;
   }
-  function renderOther() {
-    const g = D[A.geo], i = g.idx.get(S.sel);
-    if (i == null) { $('#other-body').innerHTML = '<p>Select a place first.</p>'; return; }
-    let h = '';
-    for (const gr of CAT.groups.filter(x => x.kind !== 'wisdom')) {
-      const vs = CAT.vars.filter(x => x.group === gr.id); if (!vs.length) continue;
-      h += `<tr><th colspan="4" scope="colgroup" style="background:#ececea">${esc(gr.label)}</th></tr>`;
-      for (const w of vs) { const val = g.v[w.key][i]; h += `<tr${w.key === S.mapVar ? ' class="cur"' : ''}><th scope="row" style="font-weight:400">${esc(w.label)}</th><td class="num"><b>${fmt(val, w)}</b></td><td>${isFinite(val) ? `Higher than ${Math.round(A.pctile(w.key, val))}% of ${A.placeWord()}` : ''}</td><td>${showBtn(w)}</td></tr>`; }
-    }
-    $('#other-body').innerHTML = `<p class="hint">These come from the Census, County Health Rankings and other public sources. See <a href="${window.ATLAS_BASE || ''}about/">About the data</a>.</p><div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Other data for ${esc(A.placeName(i))}"><table class="data"><caption class="sr-only">Other measures for this place</caption><thead><tr><th scope="col">Measure</th><th scope="col" class="num">Value</th><th scope="col">Compared with other ${A.placeWord()}</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead><tbody>${h}</tbody></table></div>`;
-  }
   function ranked() { const g = D[A.geo], a = g.v[S.mapVar]; return d3.range(g.n).filter(i => isFinite(a[i]) && inF(i)).sort((p, q) => a[q] - a[p]); }
   function renderRanks() {
     const g = D[A.geo], m = VAR.get(S.mapVar), ix = ranked(), where = A.geo === 'county' && S.stateFilter ? ` in ${A.stateName(S.stateFilter)}` : '';
     const li = i => `<li><button type="button" class="linkbtn" data-id="${g.ids[i]}">${esc(A.placeName(i))}</button> <span class="v">${fmt(g.v[S.mapVar][i], m)}</span></li>`;
-    $('#ranks-body').innerHTML = `<p class="hint">${esc(m.label)}${where}. Choose a name to select it on the map.</p><div class="cols2"><div><h3>Highest</h3><ol class="rank">${ix.slice(0, 10).map(li).join('')}</ol></div><div><h3>Lowest</h3><ol class="rank">${ix.slice(-10).reverse().map(li).join('')}</ol></div></div>`;
+    $('#ranks-h').textContent = `Highest and lowest${where}`;
+    $('#ranks-body').innerHTML = `<p class="hint">${esc(m.label)}. Choose a name to select it.</p><div class="cols2"><div><h3>Highest</h3><ol class="rank">${ix.slice(0, 5).map(li).join('')}</ol></div><div><h3>Lowest</h3><ol class="rank">${ix.slice(-5).reverse().map(li).join('')}</ol></div></div>`;
   }
   function renderTable() {
     const g = D[A.geo], m = VAR.get(S.mapVar), county = A.geo === 'county';
@@ -219,6 +210,7 @@
   }
   function wire() {
     $('#controls').addEventListener('submit', e => e.preventDefault());
+    $('#open-custom').addEventListener('click', () => { const d = $('#customize'); d.open = true; d.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); });
     $('#geo').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setGeo(b.dataset.v); });
     $('#mapvar').addEventListener('change', e => { S.mapVar = e.target.value; if (S.c.range === 'custom') { S.c.min = ''; S.c.max = ''; } render(); });
     $('#statefilter').addEventListener('change', e => { S.stateFilter = e.target.value; const j = D.state.byAbbr.get(S.stateFilter); MAP.zoomTo(j != null ? D.state.ids[j] : null); render(); });
@@ -240,7 +232,7 @@
       if (e.target.id === 'copy-table') { const g = D[A.geo]; A.copyText(['fips,name,state,' + A.csvCell(VAR.get(S.mapVar).label), ...d3.range(g.n).filter(inF).map(i => [g.ids[i], g.name[i], g.st[i], isFinite(g.v[S.mapVar][i]) ? g.v[S.mapVar][i] : ''].map(A.csvCell).join(','))].join('\n'), e.target); }
       if (!e.target.closest('.field')) res.hidden = true;
     });
-    [['#allq', renderAllQ], ['#other', renderOther], ['#ranks', renderRanks], ['#tablev', renderTable]].forEach(([id, fn]) => $(id).addEventListener('toggle', () => { if ($(id).open) fn(); }));
+    [['#allq', renderAllQ], ['#tablev', renderTable]].forEach(([id, fn]) => $(id).addEventListener('toggle', () => { if ($(id).open) fn(); }));
     $('#c-pal').addEventListener('change', e => setCustom({ pal: e.target.value }));
     $('#c-range').addEventListener('change', e => setCustom({ range: e.target.value, min: '', max: '' }));
     $('#c-center').addEventListener('change', e => setCustom({ center: e.target.value }));
@@ -252,7 +244,7 @@
   }
 
   // ------------------------------------------------------------ boot
-  A.fillSelect($('#mapvar'), S.mapVar);
+  A.fillSelect($('#mapvar'), S.mapVar, v => v.kind === 'wisdom');
   $('#statefilter').innerHTML = '<option value="">All states</option>' + d3.range(D.state.n).sort((a, b) => d3.ascending(D.state.name[a], D.state.name[b])).map(i => `<option value="${D.state.st[i]}">${esc(D.state.name[i])}</option>`).join('');
   $('#loading').remove(); $('#app').hidden = false;
   initMap(); wire(); render();

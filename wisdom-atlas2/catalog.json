@@ -1,0 +1,357 @@
+{
+ "built": "2026-11-25",
+ "r2": {
+  "min": 0.487,
+  "median": 0.939,
+  "max": 0.974
+ },
+ "groups": [
+  {
+   "id": "problem",
+   "kind": "wisdom",
+   "label": "Is discrimination a serious problem?"
+  },
+  {
+   "id": "belief",
+   "kind": "wisdom",
+   "label": "Beliefs about diversity and disparities"
+  },
+  {
+   "id": "policy",
+   "kind": "wisdom",
+   "label": "Support for policies"
+  },
+  {
+   "id": "behavior",
+   "kind": "wisdom",
+   "label": "Self-reported behavior"
+  },
+  {
+   "id": "act",
+   "kind": "wisdom",
+   "label": "Who should act?"
+  },
+  {
+   "id": "change",
+   "kind": "wisdom",
+   "label": "Demographic change"
+  }
+ ],
+ "sources": {
+  "wisdom": {
+   "name": "Wisconsin Diversity Opinion Maps (WISDOM)",
+   "org": "Institute for Diversity Science, UW\u2013Madison",
+   "vintage": "Ipsos KnowledgePanel survey, July 2026 (n = 4,775), MRP estimates",
+   "url": "https://ids.wisc.edu/wisconsin-diversity-maps/",
+   "note": "Modeled share of adults who agree. Read from the public map layer; the official data download has not been released yet."
+  }
+ },
+ "vars": [
+  {
+   "key": "discrim_minority",
+   "label": "Discrimination against racial minorities is serious",
+   "group": "problem",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults answering yes.",
+   "q": "Is discrimination against racial/ethnic minority groups a serious problem in the US today?",
+   "nat": 67.0,
+   "n": 3143
+  },
+  {
+   "key": "discrim_women",
+   "label": "Discrimination against women is serious",
+   "group": "problem",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults answering yes.",
+   "q": "Is discrimination against women a serious problem in the US today?",
+   "nat": 53.5,
+   "n": 3143
+  },
+  {
+   "key": "discrim_religious",
+   "label": "Discrimination against religious minorities is serious",
+   "group": "problem",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults answering yes.",
+   "q": "Is discrimination against religious minorities (for example Jews, Muslims) a serious problem in the US today?",
+   "nat": 65.9,
+   "n": 3143
+  },
+  {
+   "key": "discrim_disability",
+   "label": "Discrimination against people with disabilities is serious",
+   "group": "problem",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults answering yes.",
+   "q": "Is discrimination against people with disabilities a serious problem in the US today?",
+   "nat": 54.3,
+   "n": 3143
+  },
+  {
+   "key": "discrim_lgbtq",
+   "label": "Discrimination against LGBTQ people is serious",
+   "group": "problem",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults answering yes.",
+   "q": "Is discrimination against LGBTQ people a serious problem in the US today?",
+   "nat": 58.3,
+   "n": 3143
+  },
+  {
+   "key": "discrim_immigrant",
+   "label": "Discrimination against immigrants is serious",
+   "group": "problem",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults answering yes.",
+   "q": "Is discrimination against immigrants a serious problem in the US today?",
+   "nat": 69.6,
+   "n": 3143
+  },
+  {
+   "key": "diversity_success",
+   "label": "Diversity helps companies succeed",
+   "group": "belief",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "Diversity of employee backgrounds \u2013 including race, gender, age, and life experiences \u2013 helps companies be more successful.",
+   "nat": 69.1,
+   "n": 3143
+  },
+  {
+   "key": "white_discrim_equal",
+   "label": "White people face as much discrimination",
+   "group": "belief",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "White people face as much discrimination as people of color in the U.S. today.",
+   "nat": 42.2,
+   "n": 3143
+  },
+  {
+   "key": "racial_disparities_societal",
+   "label": "Racial disparities are caused by society",
+   "group": "belief",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults placing the slider on the societal side of the midpoint.",
+   "q": "What are racial disparities in education and wealth due to? (slider from individual factors to societal factors)",
+   "nat": 59.8,
+   "n": 3143
+  },
+  {
+   "key": "favor_di_programs",
+   "label": "In favor of proven diversity programs",
+   "group": "policy",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "I am in favor of diversity and inclusion programs that have been shown to be effective in rigorous evaluation studies.",
+   "nat": 71.3,
+   "n": 3143
+  },
+  {
+   "key": "fund_disparity_research",
+   "label": "Fund research on reducing disparities",
+   "group": "policy",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "We should fund more research on the best methods to reduce disparities between groups defined by race, gender, and other demographic characteristics.",
+   "nat": 63.2,
+   "n": 3143
+  },
+  {
+   "key": "training_blame_white",
+   "label": "Diversity training blames White people",
+   "group": "policy",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "Many diversity training workshops blame White people or try to make them feel guilty.",
+   "nat": 53.4,
+   "n": 3143
+  },
+  {
+   "key": "favor_protection_policies",
+   "label": "Protect minorities from discrimination",
+   "group": "policy",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "I am in favor of policies that protect members of minority groups from discrimination.",
+   "nat": 83.4,
+   "n": 3143
+  },
+  {
+   "key": "affordable_housing_integration",
+   "label": "Affordable housing for racial integration",
+   "group": "policy",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "It is important to develop affordable housing options in middle-class neighborhoods to promote racial integration.",
+   "nat": 68.5,
+   "n": 3143
+  },
+  {
+   "key": "schools_not_teach_racism",
+   "label": "Schools need not teach history of racism",
+   "group": "policy",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "Public schools should not be required to teach the history of racism and discrimination in the U.S.",
+   "nat": 22.0,
+   "n": 3143
+  },
+  {
+   "key": "reduce_policing_disparities",
+   "label": "Reduce racial disparities in policing",
+   "group": "policy",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "I support policies aimed at reducing racial disparities in policing.",
+   "nat": 80.2,
+   "n": 3143
+  },
+  {
+   "key": "reduce_health_disparities",
+   "label": "Reduce racial disparities in health",
+   "group": "policy",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "I support policies aimed at reducing racial disparities in health outcomes.",
+   "nat": 83.0,
+   "n": 3143
+  },
+  {
+   "key": "equal_access_employment",
+   "label": "Equal access to employment",
+   "group": "policy",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "I support policies that promote equality of access to employment regardless of race, gender, religion, disabilities, and sexual orientation.",
+   "nat": 89.6,
+   "n": 3143
+  },
+  {
+   "key": "welcoming_environment",
+   "label": "I create a welcoming environment",
+   "group": "behavior",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "I frequently try to create a welcoming environment for individuals from other racial groups in my community.",
+   "nat": 87.4,
+   "n": 3143
+  },
+  {
+   "key": "confront_discrimination",
+   "label": "I would confront a friend who discriminates",
+   "group": "behavior",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "I would confront a friend if they discriminated against someone else.",
+   "nat": 87.2,
+   "n": 3143
+  },
+  {
+   "key": "hesitant_biased_company",
+   "label": "Hesitant to work for a biased company",
+   "group": "behavior",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "I would be hesitant to apply for a job at a company that is known to be biased against a particular social group defined by race, gender, or another demographic characteristic.",
+   "nat": 78.0,
+   "n": 3143
+  },
+  {
+   "key": "uncomfortable_interaction",
+   "label": "Uncomfortable interacting with other races",
+   "group": "behavior",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "I feel uncomfortable interacting with people whose race or cultural background is different from my own.",
+   "nat": 15.1,
+   "n": 3143
+  },
+  {
+   "key": "officials_equal_opportunity",
+   "label": "Officials should legislate equal access",
+   "group": "act",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "Elected officials should put forth legislation that ensures equal access to personal and professional opportunity.",
+   "nat": 80.2,
+   "n": 3143
+  },
+  {
+   "key": "leaders_accountable_inclusion",
+   "label": "Leaders accountable for inclusion",
+   "group": "act",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "Leaders in organizations should be held accountable for fostering an inclusive workplace culture and achieving measurable diversity goals.",
+   "nat": 74.7,
+   "n": 3143
+  },
+  {
+   "key": "bothered_white_minority",
+   "label": "Bothered by White people becoming a minority",
+   "group": "change",
+   "unit": "%",
+   "dec": 1,
+   "src": "wisdom",
+   "desc": "Estimated share of adults who somewhat agree, agree or strongly agree.",
+   "q": "I am bothered by the projection that White people will eventually be a numerical minority in the U.S.",
+   "nat": 38.1,
+   "n": 3143
+  }
+ ],
+ "controls": [],
+ "police": {
+  "total": 10430,
+  "located": 9609,
+  "counties_with_disp": 177
+ }
+}
