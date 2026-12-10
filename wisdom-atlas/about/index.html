@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>About the data | WISDOM Map Explorer (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../atlas.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site">
+  <p class="proto">Prototype for review. This is not an official University of Wisconsin–Madison website.</p>
+  <div class="wrap hrow">
+    <a class="brand" href="../"><span class="b1">WISDOM Map Explorer</span><span class="b2">A prototype built on the Wisconsin Diversity Opinion Maps</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../">Map</a></li>
+        <li><a href="../correlations/">Compare with other data</a></li>
+        <li><a href="../about/" aria-current="page">About the data</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+ <div class="doc stack" style="gap:28px">
+  <section>
+    <h1>About the data</h1>
+    <p class="lede">This prototype joins the 25 county estimates from the Wisconsin Diversity Opinion Maps with 38 public measures of health, income, segregation, social ties and policing.</p>
+    <p>It is a working draft built for the project team to review. It is not a product of the Institute for Diversity Science or the University of Wisconsin–Madison.</p>
+  </section>
+
+  <section class="card warnbox">
+    <h2>Read this before quoting a number</h2>
+    <ol>
+      <li><b>The survey numbers are estimates, not counts.</b> One national survey of 4,775 adults was turned into estimates for 3,144 counties. That is about 1.5 people surveyed per county. A statistical model fills the gap using each county's age, sex, race, education, income and 2024 vote.</li>
+      <li><b>A county's number mostly reflects who lives there.</b> Five county measures (2024 vote, education, race, density and income) reproduce about 94% of the differences between counties for a typical question.</li>
+      <li><b>So a link with other data can be built in.</b> Anything that tracks vote, education or race will line up with the survey for that reason alone. On the comparison page, use “Hold constant” to see what is left.</li>
+      <li><b>Places are not people.</b> A pattern between counties does not show that the people who hold an opinion are the people who experience an outcome.</li>
+      <li><b>There are no margins of error.</b> Small differences between two counties should not be read as real differences in opinion.</li>
+      <li><b>Small counties are noisy.</b> Health figures by race and police shooting counts are missing or unstable where few people live.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>How the map colors work</h2>
+    <p><b>The standard map</b> uses one fixed scale for every survey question: 0% is dark blue, 50% is white and 100% is dark red. The same color always means the same number, so one map can be compared with another.</p>
+    <p><b>Customize your own map</b> lets you change the colors, stretch them over a narrower range to bring out small differences, move the middle color to the U.S. value, or switch to a few separate color steps. A label under the map always says whether you are looking at the standard colors or your own.</p>
+    <p>Other measures, such as income or life expectancy, have no natural 0 to 100 scale. Their standard map runs from light to dark blue across the values on that map.</p>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Data sources" style="max-height:none"><table class="data"><caption class="sr-only">Data sources used on this site</caption><thead><tr><th scope="col">Source</th><th scope="col">Published by</th><th scope="col">Period</th><th scope="col" class="num">Measures</th><th scope="col">Note</th></tr></thead><tbody><tr><th scope="row" style="font-weight:400"><a href="https://ids.wisc.edu/wisconsin-diversity-maps/">Wisconsin Diversity Opinion Maps (WISDOM)</a></th><td>Institute for Diversity Science, UW–Madison</td><td>Ipsos KnowledgePanel survey, July 2026 (n = 4,775), MRP estimates</td><td class="num">25</td><td>Modeled share of adults who agree. Read from the public map layer; the official data download has not been released yet.</td></tr><tr><th scope="row" style="font-weight:400"><a href="https://www.census.gov/programs-surveys/acs">American Community Survey 5-year estimates</a></th><td>U.S. Census Bureau</td><td>2020–2024</td><td class="num">12</td><td>Tables B01003, B03002, B05002, B15003, B17001, B19001, B19001B, B19001H, B19013, B19083.</td></tr><tr><th scope="row" style="font-weight:400"><a href="https://github.com/tonmcg/US_County_Level_Election_Results_08-24">2024 presidential returns by county</a></th><td>Compiled by T. McGovern from state reporting</td><td>2024</td><td class="num">1</td><td>Alaska reports by election district, so Alaska boroughs have no value.</td></tr><tr><th scope="row" style="font-weight:400"><a href="https://www.countyhealthrankings.org/">County Health Rankings analytic data</a></th><td>University of Wisconsin Population Health Institute</td><td>2025 release</td><td class="num">14</td><td>Race-specific values are suppressed where counts are small.</td></tr><tr><th scope="row" style="font-weight:400"><a href="https://www.socialcapital.org/">Social Capital Atlas</a></th><td>Chetty et al. (2022), Opportunity Insights and Meta</td><td>2022 release</td><td class="num">7</td><td>Uses 2018 county boundaries, so Connecticut planning regions have no value.</td></tr><tr><th scope="row" style="font-weight:400"><a href="https://www.opportunityatlas.org/">Opportunity Atlas county outcomes</a></th><td>Opportunity Insights</td><td>1978–83 birth cohorts</td><td class="num">2</td><td>Uses 2010 county boundaries.</td></tr><tr><th scope="row" style="font-weight:400"><a href="https://github.com/washingtonpost/data-police-shootings">Fatal Force database</a></th><td>The Washington Post</td><td>2015–2024</td><td class="num">2</td><td>Fatal police shootings, placed in counties by their coordinates.</td></tr></tbody></table></div>
+    <p class="hint">State figures come from each source where it publishes them. For county-only sources they are averages of the counties, weighted by population.</p>
+  </section>
+
+  <section>
+    <h2>Research this follows</h2>
+    <ul>
+      <li><b>Leitner and colleagues (2016)</b> compared county racial attitudes with Black and White health outcomes. Here: the White–Black life expectancy gap and the Black-to-White premature death ratio.</li>
+      <li><b>Hehman and colleagues (2018)</b> compared regional bias with police use of lethal force. Here: Black over-representation in fatal police shootings, 2015 to 2024.</li>
+      <li><b>Zhang and colleagues (2023)</b> compared racial and economic segregation with county death rates. Here: the same segregation index, computed from the 2020–2024 Census survey.</li>
+      <li><b>Chetty and colleagues (2022)</b> measured social ties from friendships. Here: economic connectedness and six related measures.</li>
+      <li><b>Henderson and colleagues (2021)</b> compared Confederate memorials with the history of lynching. Not loaded yet.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Not included yet</h2>
+    <ul>
+      <li>County averages from Project Implicit (the race, sexuality and disability tests).</li>
+      <li>Hate crime counts, Confederate memorial counts and historical lynching records.</li>
+      <li>Margins of error for the survey estimates.</li>
+    </ul>
+  </section>
+
+  <section id="accessibility">
+    <h2>Accessibility</h2>
+    <p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA. It has been checked with an automated testing tool, by keyboard, at phone width and at 200% zoom. It has not yet been tested by people who use screen readers every day, and that review is needed before launch.</p>
+    <ul>
+      <li>Everything on the map is also available without the map: use “Find a place”, “Zoom to a state”, and “See this map as a table”.</li>
+      <li>Colors are never the only way a number is shown. The selected place always has its number written out, and areas with no data are striped.</li>
+      <li>“Customize your own map” includes a purple-to-orange option that is easier to read with color blindness, and a single-color option that prints well.</li>
+      <li>With the map focused: <kbd>arrow keys</kbd> move it, <kbd>+</kbd> and <kbd>−</kbd> zoom, and <kbd>0</kbd> resets. The zoom buttons do the same.</li>
+      <li>On the comparison page, individual dots in the chart cannot be reached by keyboard. The same data can be copied as a table, and the places furthest from the pattern are listed as buttons.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>For the web team</h2>
+    <p>A version of the map without this site's header and footer is at <a href="../embed/">embed/</a>. It is made to be placed inside a page on the institute's own website, where the university's header, footer and logo come from the official web theme.</p>
+  </section>
+ </div>
+</div>
+</main>
+<footer class="site">
+  <div class="wrap fgrid">
+    <div><h2>About this prototype</h2><p>A working draft that shows how the Wisconsin Diversity Opinion Maps could be explored. It is not published or endorsed by the university.</p></div>
+    <div><h2>Data</h2><ul><li><a href="https://ids.wisc.edu/wisconsin-diversity-maps/">Wisconsin Diversity Opinion Maps</a>, Institute for Diversity Science</li><li><a href="../about/">Sources and methods</a></li></ul></div>
+    <div><h2>Accessibility</h2><p>This site aims to meet WCAG 2.1 Level AA. <a href="../about/#accessibility">See what has been checked</a>. To report a barrier, contact the project team through the <a href="https://ids.wisc.edu/">Institute for Diversity Science</a>.</p></div>
+  </div>
+</footer>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<div id="copybox" role="dialog" aria-modal="true" aria-labelledby="copy-h"><div class="card"><h2 id="copy-h">Copy this data</h2><p>Your browser blocked automatic copying. Select the text below and copy it.</p><label for="copytext" class="sr-only">Data to copy</label><textarea id="copytext" readonly></textarea><div><button type="button" class="btn primary" id="copyclose">Close</button></div></div></div>
+</body>
+</html>

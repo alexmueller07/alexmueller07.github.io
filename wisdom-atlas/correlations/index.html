@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Compare with other data | WISDOM Map Explorer (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../atlas.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site">
+  <p class="proto">Prototype for review. This is not an official University of Wisconsin–Madison website.</p>
+  <div class="wrap hrow">
+    <a class="brand" href="../"><span class="b1">WISDOM Map Explorer</span><span class="b2">A prototype built on the Wisconsin Diversity Opinion Maps</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../">Map</a></li>
+        <li><a href="../correlations/" aria-current="page">Compare with other data</a></li>
+        <li><a href="../about/">About the data</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <h1>Compare the survey with other county data</h1>
+  <p class="lede">See whether places where more adults agree with a survey question also differ on health, income, segregation or policing. These are patterns between places. They do not show that one thing causes another.</p>
+  <p id="loading" role="status">Loading the data…</p>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+  <div id="app" class="stack" style="gap:20px" hidden>
+    <div class="card row" style="gap:16px 28px">
+      <div class="field"><span class="flabel" id="view-l">View</span><div class="seg" id="view" role="group" aria-labelledby="view-l"><button type="button" data-v="pair" aria-pressed="true">Compare two measures</button><button type="button" data-v="grid" aria-pressed="false">Every comparison at once</button></div></div>
+      <div class="field"><span class="flabel" id="geo-l">Use</span><div class="seg" id="geo" role="group" aria-labelledby="geo-l"><button type="button" data-v="county" aria-pressed="true">Counties</button><button type="button" data-v="state" aria-pressed="false">States</button></div></div>
+    </div>
+    <div class="cgrid2">
+      <div class="side">
+        <div class="card stack" id="pick">
+          <h2>Pick two measures</h2>
+          <div class="field"><label for="xvar">Across the bottom</label><select id="xvar"></select></div>
+          <div class="field"><label for="yvar">Up the side</label><select id="yvar"></select></div>
+          <div class="row"><button type="button" class="btn" id="swap">Swap them</button><button type="button" class="btn" id="copy-pair">Copy the data</button></div>
+        </div>
+        <div class="card stack">
+          <h2>How to measure the link</h2>
+          <label class="chk" for="opt-weight"><input type="checkbox" id="opt-weight"><span>Count large places more than small ones</span></label>
+          <fieldset><legend>Hold constant</legend><div id="controls"></div></fieldset>
+          <p class="hint">The survey estimates are built from each place's vote, education, race, income and density. Holding those constant shows what is left over.</p>
+          <details><summary style="cursor:pointer;font-weight:700;min-height:44px;padding:8px 0">More settings</summary>
+            <div class="stack" style="padding-top:8px">
+              <div class="field"><span class="flabel" id="method-l">Method</span><div class="seg" id="method" role="group" aria-labelledby="method-l"><button type="button" data-v="pearson" aria-pressed="true">Standard</button><button type="button" data-v="spearman" aria-pressed="false">By rank</button></div></div>
+              <label class="chk" for="opt-fe"><input type="checkbox" id="opt-fe"><span>Compare only within the same state</span></label>
+              <div class="field"><span class="flabel" id="plot-l">Dots show</span><div class="seg" id="plotmode" role="group" aria-labelledby="plot-l"><button type="button" data-v="raw" aria-pressed="true">Actual values</button><button type="button" data-v="adj" aria-pressed="false">Adjusted values</button></div></div>
+            </div>
+          </details>
+        </div>
+        <div class="card stack">
+          <h2>Add your own data</h2>
+          <p class="hint">Choose a CSV file with a county FIPS column named fips, geoid or county_fips, and one or more number columns. The file stays in your browser.</p>
+          <div class="field"><label for="userfile">County CSV file</label><input type="file" id="userfile" accept=".csv,text/csv"></div>
+          <p id="userfile-msg" role="status"></p>
+        </div>
+      </div>
+      <div class="stack" style="gap:20px;min-width:0">
+        <section id="pair" class="stack" style="gap:20px" aria-labelledby="sc-h">
+          <div class="card stack">
+            <h2 id="sc-h"></h2>
+            <div class="scwrap"><svg id="scatter" role="img"></svg></div>
+            <p class="hint">Each dot is one place. Bigger dots have more residents. The line shows the overall pattern. Click a dot to highlight it.</p>
+          </div>
+          <div class="statgrid">
+            <div class="card stack"><h3>Strength of the link</h3><p class="rbig" id="r-big"></p><p class="hint">Correlation runs from −1 to +1. Zero means no link.</p><p id="r-ci"></p><p id="r-words" role="status"></p></div>
+            <div class="card stack"><h3>What survives each step</h3><div class="ladder" id="ladder"></div><p class="hint">Bars run from −1 on the left to +1 on the right. The thin black line on the last row is the likely range.</p></div>
+            <div class="card stack"><h3>Places off the pattern</h3><div class="cols2" id="outliers" style="grid-template-columns:1fr 1fr"></div></div>
+            <div class="card stack" id="sel-card"></div>
+          </div>
+        </section>
+        <section id="grid" class="stack" style="gap:20px" aria-labelledby="grid-h" hidden>
+          <div class="card stack">
+            <h2 id="grid-h">Every comparison at once</h2>
+            <p class="finding" id="finding" role="status"></p>
+            <div class="row" style="gap:16px 28px">
+              <div class="field"><span class="flabel" id="mmode-l">Numbers show</span><div class="seg" id="mmode" role="group" aria-labelledby="mmode-l"><button type="button" data-v="simple" aria-pressed="true">Simple link</button><button type="button" data-v="adj" aria-pressed="false">Adjusted link</button></div></div>
+              <div class="field"><span class="flabel" id="mcols-l">Columns</span><div class="seg" id="mcols" role="group" aria-labelledby="mcols-l"><button type="button" data-v="outside" aria-pressed="true">Outside measures</button><button type="button" data-v="wisdom" aria-pressed="false">Survey questions</button></div></div>
+            </div>
+            <p class="hint">Each number is a correlation from −1 to +1. Blue cells are positive, red cells are negative, and stronger links are darker. A dot means too few places have both measures. Click a cell to open that pair.</p>
+            <div class="scroll" id="matrix-wrap" tabindex="0" role="region" aria-label="Table of correlations" style="max-height:none"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<div id="tip" role="tooltip"></div>
+<footer class="site">
+  <div class="wrap fgrid">
+    <div><h2>About this prototype</h2><p>A working draft that shows how the Wisconsin Diversity Opinion Maps could be explored. It is not published or endorsed by the university.</p></div>
+    <div><h2>Data</h2><ul><li><a href="https://ids.wisc.edu/wisconsin-diversity-maps/">Wisconsin Diversity Opinion Maps</a>, Institute for Diversity Science</li><li><a href="../about/">Sources and methods</a></li></ul></div>
+    <div><h2>Accessibility</h2><p>This site aims to meet WCAG 2.1 Level AA. <a href="../about/#accessibility">See what has been checked</a>. To report a barrier, contact the project team through the <a href="https://ids.wisc.edu/">Institute for Diversity Science</a>.</p></div>
+  </div>
+</footer>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<div id="copybox" role="dialog" aria-modal="true" aria-labelledby="copy-h"><div class="card"><h2 id="copy-h">Copy this data</h2><p>Your browser blocked automatic copying. Select the text below and copy it.</p><label for="copytext" class="sr-only">Data to copy</label><textarea id="copytext" readonly></textarea><div><button type="button" class="btn primary" id="copyclose">Close</button></div></div></div>
+<script>window.ATLAS_BASE = "../";</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="../core.js"></script>
+<script src="../corr.js"></script>
+</body>
+</html>

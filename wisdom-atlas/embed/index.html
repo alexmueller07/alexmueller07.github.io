@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Map (embed) | WISDOM Map Explorer (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../atlas.css">
+</head>
+<body class="embed">
+<main id="main">
+<div class="wrap">
+  <h1 class="sr-only">Wisconsin Diversity Opinion Maps explorer</h1>
+  <p id="loading" role="status">Loading the map…</p>
+  <noscript><p>This map needs JavaScript. The underlying estimates are on the <a href="https://ids.wisc.edu/wisconsin-diversity-maps/">Wisconsin Diversity Opinion Maps</a> page.</p></noscript>
+  <div id="app" class="stack" style="gap:20px" hidden>
+    <form class="card controls" id="controls" aria-label="Map settings">
+      <div class="field"><label for="mapvar">Choose a question</label><select id="mapvar"></select></div>
+      <div class="field"><span class="flabel" id="geo-l">Show</span><div class="seg" id="geo" role="group" aria-labelledby="geo-l"><button type="button" data-v="county" aria-pressed="true">Counties</button><button type="button" data-v="state" aria-pressed="false">States</button></div></div>
+      <div class="field"><label for="statefilter">Zoom to a state</label><select id="statefilter"></select></div>
+      <div class="field"><label for="search">Find a place</label><input type="search" id="search" placeholder="Type a county or state" autocomplete="off" aria-describedby="search-help"><span id="search-help" class="sr-only">Type at least two letters. Matching places appear as buttons after this field.</span><div class="results" id="results" hidden></div></div>
+    </form>
+
+    <div class="mapgrid">
+      <section class="card mapcard" aria-labelledby="map-h">
+        <div><h2 id="map-h"></h2><p id="map-sub" class="hint"></p></div>
+        <div class="mapwrap">
+          <svg id="map" viewBox="0 0 975 610" role="img" aria-labelledby="map-h" aria-describedby="map-desc" tabindex="0"></svg>
+          <div class="zoombtns"><button type="button" class="btn" id="zin" aria-label="Zoom in">+</button><button type="button" class="btn" id="zout" aria-label="Zoom out">−</button><button type="button" class="btn txt" id="zreset">Reset</button></div>
+        </div>
+        <p id="map-desc" class="sr-only"></p>
+        <p class="readout" id="readout" aria-hidden="true">Point at the map to read a place. Click a place to select it.</p>
+        <div class="legendbox"><div id="legend"></div><p id="legend-note" class="hint"></p></div>
+      </section>
+      <section class="card placecard" id="place" aria-labelledby="place-h"><h2 id="place-h">Loading</h2></section>
+    </div>
+
+    <details class="panel" id="customize">
+      <summary>Customize your own map</summary>
+      <div class="body">
+        <p>The standard map uses the same colors for every question, so one map can be compared with another. Change any setting below to make your own version. Nothing here changes the numbers, only how they are colored.</p>
+        <div class="cgrid">
+          <div class="field"><label for="c-pal">Colors</label><select id="c-pal"><option value="std">Blue to red (standard)</option><option value="rdbu">Blue to red</option><option value="puor">Purple to orange (easier with color blindness)</option><option value="blues">Light to dark blue</option><option value="viridis">Yellow to dark purple (prints well in grey)</option></select></div>
+          <div class="field"><label for="c-range">What the colors cover</label><select id="c-range"><option value="standard">The full scale, 0% to 100% (standard)</option><option value="fit">Only the values on this map (more contrast)</option><option value="custom">A range I choose</option></select></div>
+          <div class="field" id="c-minmax" hidden><div class="two"><div class="field"><label for="c-min">Lowest value</label><input type="number" id="c-min" step="any" inputmode="decimal"></div><div class="field"><label for="c-max">Highest value</label><input type="number" id="c-max" step="any" inputmode="decimal"></div></div></div>
+          <div class="field"><label for="c-center">Where the middle color sits</label><select id="c-center"><option value="mid">The middle of the range (standard)</option><option value="us">The U.S. value</option></select></div>
+          <div class="field"><label for="c-steps">Color steps</label><select id="c-steps"><option value="0">Smooth blend (standard)</option><option value="5">5 separate colors</option><option value="7">7 separate colors</option></select></div>
+          <label class="chk" for="c-rev"><input type="checkbox" id="c-rev"><span>Flip the colors</span></label>
+        </div>
+        <div class="row"><button type="button" class="btn primary" id="c-reset">Back to the standard map</button><span id="c-status" role="status"></span></div>
+      </div>
+    </details>
+    <details class="panel" id="allq"><summary>All 25 questions for <span class="pn">the selected place</span></summary><div class="body" id="allq-body"></div></details>
+    <details class="panel" id="other"><summary>Health, income and other data for <span class="pn">the selected place</span></summary><div class="body" id="other-body"></div></details>
+    <details class="panel" id="ranks"><summary>Highest and lowest places</summary><div class="body" id="ranks-body"></div></details>
+    <details class="panel" id="tablev"><summary>See this map as a table</summary><div class="body" id="table-body"></div></details>
+    <p class="embednote">Prototype map built on the Wisconsin Diversity Opinion Maps. <a href="../correlations/" target="_top">Compare with other data</a> · <a href="../about/" target="_top">About the data</a></p>
+  </div>
+</div>
+</main>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<div id="copybox" role="dialog" aria-modal="true" aria-labelledby="copy-h"><div class="card"><h2 id="copy-h">Copy this data</h2><p>Your browser blocked automatic copying. Select the text below and copy it.</p><label for="copytext" class="sr-only">Data to copy</label><textarea id="copytext" readonly></textarea><div><button type="button" class="btn primary" id="copyclose">Close</button></div></div></div>
+<script>window.ATLAS_BASE = "../";</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="../core.js"></script>
+<script src="../map.js"></script>
+</body>
+</html>
